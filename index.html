@@ -3,21 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>ECS - Convert PDF para Word, JPG, Excel e mais | Offline e Gratuito</title>
-  
-  <meta name="description" content="Converta PDF para Word, Excel, JPG, organize, una, numere e traduza PDFs. 100% offline, sem upload, ilimitado e gratuito.">
-  <meta name="keywords" content="conversor de pdf, pdf para word, pdf para jpg, unir pdf, extrair páginas pdf, converter documentos, offline converter, pdf para excel, jpg para pdf, numerar pdf">
-  <meta name="author" content="ConvTools">
+  <title>Pibbaweb Tecnologia — Conversor Inteligente de Arquivos | Offline • IA Local • 2050</title>
+  <meta name="description" content="Converta PDF, Word, Excel, JPG e mais 100% offline. Processamento local com tecnologia de ponta 2050. Seus arquivos nunca saem do seu dispositivo.">
+  <meta name="keywords" content="conversor pdf, pdf para word, unir pdf, pibbaweb, tecnologia offline, conversor ia local">
+  <meta name="author" content="Pibbaweb Tecnologia">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://ecs-impressoes.github.io/convertepdf/">
-  
-  <link rel="icon" type="image/png" href="https://ecs-impressoes.github.io/convertepdf/conversor_de_arqui.logo.png">
-  <link rel="shortcut icon" type="image/png" href="https://ecs-impressoes.github.io/convertepdf/conversor_de_arqui.logo.png">
-  
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6101697624775208" crossorigin="anonymous"></script>
-  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  
+  <link rel="icon" type="image/png" href="pibbaweb-logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -27,374 +19,626 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  
-  <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-  </script>
-  
+  <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';</script>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; }
-    body { background: linear-gradient(135deg, #f5f9ff 0%, #eef2f8 100%); padding: 0; color: #1a2c3e; min-height: 100vh; }
-    .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
-    
+    :root {
+      --bg-deep: #030712;
+      --bg-card: rgba(15, 23, 42, 0.55);
+      --neon-cyan: #00f0ff;
+      --neon-blue: #3b82f6;
+      --neon-magenta: #d946ef;
+      --neon-gold: #fbbf24;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --glass-border: rgba(0, 240, 255, 0.25);
+      --glow: 0 0 20px rgba(0, 240, 255, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background neural / holographic grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 240, 255, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(217, 70, 239, 0.08), transparent),
+        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(59, 130, 246, 0.1), transparent),
+        linear-gradient(180deg, #030712 0%, #0a0f1f 100%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    /* ========== TOP BAR 2050 ========== */
     .top-bar {
-      background: linear-gradient(95deg, #b2221c, #d43f1f);
-      color: white;
+      background: linear-gradient(135deg, rgba(8, 15, 35, 0.85), rgba(15, 23, 42, 0.7));
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+      padding: 1.2rem 2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1rem;
-      padding: 1rem 2rem;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
-      width: 100%;
+      gap: 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    .logo-area { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .logo-area img { width: 250px; height: 250px; object-fit: contain; display: block; }
-    .logo-text { display: flex; flex-direction: column; gap: 15px; }
-    .logo-text h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .logo-area img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.45));
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .logo-area img:hover {
+      transform: scale(1.05) rotate(2deg);
+      filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.7));
+    }
+
+    .logo-text h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #00f0ff, #3b82f6, #d946ef);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+      text-shadow: none;
+    }
+
     .logo-text .badge {
-      background: rgba(255,255,255,0.2);
-      backdrop-filter: blur(4px);
-      color: white;
-      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--neon-cyan);
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 0.3rem 1rem;
+      padding: 0.28rem 0.9rem;
       border-radius: 40px;
-      display: inline-block;
-      width: fit-content;
+      margin-top: 6px;
+      letter-spacing: 0.3px;
     }
+
     .trust-badge {
       display: flex;
-      gap: 1.5rem;
-      color: white;
-      font-weight: 600;
-      background: rgba(0,0,0,0.1);
-      padding: 0.5rem 1.5rem;
-      border-radius: 60px;
+      gap: 0.9rem;
       flex-wrap: wrap;
       justify-content: center;
     }
-    .trust-badge i { margin-right: 6px; color: #ffd966; }
-    
-    @media (max-width: 1024px) {
-      .logo-area img { width: 200px; height: 200px; }
-      .logo-text h1 { font-size: 1.4rem; }
+
+    .trust-badge span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      padding: 0.4rem 0.95rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      transition: all 0.25s ease;
     }
-    @media (max-width: 768px) {
-      .top-bar { flex-direction: column; text-align: center; padding: 1rem; }
-      .logo-area { justify-content: center; flex-direction: column; text-align: center; }
-      .logo-area img { width: 180px; height: 180px; }
-      .logo-text { align-items: center; }
-      .trust-badge { gap: 0.8rem; padding: 0.4rem 1rem; }
+
+    .trust-badge span:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+      transform: translateY(-1px);
     }
-    @media (max-width: 480px) {
-      .logo-area img { width: 150px; height: 150px; }
-      .logo-text h1 { font-size: 1.2rem; }
+
+    .trust-badge i {
+      color: var(--neon-cyan);
+      font-size: 0.9rem;
     }
-    
-    .ad-container {
+
+    /* ========== HERO / AI STATUS ========== */
+    .ai-banner {
+      margin: 1.8rem 0 0.5rem;
       text-align: center;
-      margin: 1.5rem auto;
-      background: rgba(255,255,240,0.3);
+      padding: 1rem 1.5rem;
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.08), rgba(217, 70, 239, 0.06), rgba(0, 240, 255, 0.08));
+      border: 1px solid rgba(0, 240, 255, 0.2);
       border-radius: 20px;
-      padding: 0.8rem;
-      max-width: 100%;
-      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    
+
+    .ai-banner .pulse {
+      width: 10px;
+      height: 10px;
+      background: var(--neon-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--neon-cyan);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .ai-banner span {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .ai-banner strong {
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    /* ========== TOOL GRID ========== */
     .tool-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.8rem;
-      margin: 2rem 0;
+      gap: 1.6rem;
+      margin: 1.8rem 0;
     }
-    
+
     .card {
-      background: #ffffff;
-      border-radius: 1.8rem;
-      padding: 1.6rem;
-      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.08);
-      transition: all 0.25s ease;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-radius: 1.6rem;
+      padding: 1.5rem;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.04);
       display: flex;
       flex-direction: column;
-      border: 1px solid rgba(28, 110, 143, 0.15);
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 30px -12px rgba(28, 110, 143, 0.2);
-      border-color: rgba(28, 110, 143, 0.3);
-    }
-    
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 1.2rem;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
-      padding-bottom: 12px;
-      border-bottom: 3px solid #F3B33D;
-    }
-    .card-header .icon {
-      background: linear-gradient(135deg, #f0f5fa, #e6edf4);
-      width: 65px;
-      height: 65px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #1C6E8F;
-      font-size: 2.2rem;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-    }
-    .card:hover .card-header .icon {
-      transform: scale(1.05);
-      background: linear-gradient(135deg, #e8f0f8, #dfe9f2);
-      color: #E68A2E;
-    }
-    .card-header h3 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #1a3b4e;
-      letter-spacing: -0.3px;
-    }
-    
-    .card-desc {
-      color: #4a6f89;
-      font-size: 0.88rem;
-      line-height: 1.4;
-      margin-bottom: 1.5rem;
-      padding-left: 0.6rem;
-      border-left: 3px solid #F3B33D;
-    }
-    
-    .file-zone {
-      background: #f8fafd;
-      border-radius: 1.5rem;
-      padding: 0.5rem 0.8rem 0.5rem 1rem;
-      margin-bottom: 1rem;
-      border: 1px solid #e0ecf5;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .file-zone i { color: #E68A2E; font-size: 1.1rem; }
-    .file-zone input[type="file"] {
-      flex: 1;
-      border: none;
-      background: transparent;
-      font-size: 0.85rem;
-      color: #1f5372;
-      padding: 0.5rem 0;
-    }
-    .file-zone input[type="file"]::file-selector-button {
-      background: white;
-      border: 1px solid #cbdde9;
-      padding: 0.4rem 1rem;
-      border-radius: 30px;
-      font-weight: 500;
-      color: #1C6E8F;
-      cursor: pointer;
-      margin-right: 0.8rem;
-    }
-    
-    .extra-control {
-      background: #f9fdfe;
-      border-radius: 1.2rem;
-      padding: 0.6rem 0.8rem;
-      margin: 0.5rem 0 1rem;
-      border: 1px solid #e2eef5;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .extra-control input, .extra-control select {
-      background: white;
-      border: 1px solid #cbdde9;
-      border-radius: 30px;
-      padding: 0.4rem 0.8rem;
-      font-size: 0.85rem;
-    }
-    .radio-group {
-      display: flex;
-      gap: 0.8rem;
-      flex-wrap: wrap;
-      background: white;
-      padding: 0.3rem 0.8rem;
-      border-radius: 50px;
-    }
-    .radio-group label { font-weight: 500; color: #2b5d7c; font-size: 0.8rem; }
-    
-    .btn-primary {
-      background: linear-gradient(105deg, #2b6b8f, #1f5372);
-      color: white;
-      border: none;
-      padding: 0.8rem 1.2rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-      margin-top: auto;
-    }
-    .btn-primary:hover {
-      background: linear-gradient(105deg, #1f7a9e, #1a4865);
-      transform: scale(1.02);
-    }
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      transform: none;
-    }
-    
-    /* ========== BARRA DE PROGRESSO + ETA ========== */
-    .progress-container {
-      display: none;
-      margin-top: 0.9rem;
-      background: #eef4f9;
-      border-radius: 30px;
       overflow: hidden;
-      height: 32px;
-      position: relative;
-      border: 1px solid #d0e2ef;
     }
-    .progress-container.active {
-      display: block;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #1C6E8F, #2b8cb3, #F3B33D);
-      background-size: 200% 100%;
-      border-radius: 30px;
-      transition: width 0.35s ease;
-      animation: shimmer 1.8s infinite linear;
-      position: relative;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-    .progress-text {
+
+    .card::before {
+      content: '';
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.5), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 240, 255, 0.45);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 240, 255, 0.15);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 1rem;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+    }
+
+    .card-header .icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(59, 130, 246, 0.1));
+      border: 1px solid rgba(0, 240, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      color: var(--neon-cyan);
+      font-size: 1.6rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+    }
+
+    .card:hover .card-header .icon {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(217, 70, 239, 0.15));
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+    }
+
+    .card-header h3 {
+      font-size: 1.35rem;
       font-weight: 700;
-      color: #1a3b4e;
-      text-shadow: 0 1px 2px rgba(255,255,255,0.7);
+      color: #f8fafc;
+      letter-spacing: -0.3px;
+    }
+
+    .card-desc {
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin-bottom: 1.3rem;
+      padding-left: 0.7rem;
+      border-left: 3px solid var(--neon-cyan);
+    }
+
+    .file-zone {
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px dashed rgba(0, 240, 255, 0.3);
+      border-radius: 1.2rem;
+      padding: 0.55rem 0.9rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.25s;
+    }
+
+    .file-zone:hover {
+      border-color: var(--neon-cyan);
+    }
+
+    .file-zone i {
+      color: var(--neon-cyan);
+      font-size: 1.1rem;
+    }
+
+    .file-zone input[type="file"] {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      padding: 0.4rem 0;
+    }
+
+    .file-zone input[type="file"]::file-selector-button {
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 30px;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      cursor: pointer;
+      margin-right: 0.7rem;
+      transition: all 0.2s;
+    }
+
+    .file-zone input[type="file"]::file-selector-button:hover {
+      background: rgba(0, 240, 255, 0.25);
+    }
+
+    .extra-control {
+      background: rgba(2, 6, 23, 0.5);
+      border: 1px solid rgba(0, 240, 255, 0.15);
+      border-radius: 1rem;
+      padding: 0.55rem 0.85rem;
+      margin: 0.4rem 0 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .extra-control input,
+    .extra-control select {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 30px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label {
+      font-weight: 500;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(105deg, #06b6d4, #3b82f6);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-top: auto;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.15), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 28px rgba(0, 240, 255, 0.45);
+    }
+
+    .btn-primary:hover::after {
+      transform: translateX(100%);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Progress */
+    .progress-container {
+      display: none;
+      margin-top: 0.9rem;
+      background: rgba(2, 6, 23, 0.7);
+      border-radius: 30px;
+      overflow: hidden;
+      height: 30px;
+      position: relative;
+      border: 1px solid rgba(0, 240, 255, 0.2);
+    }
+
+    .progress-container.active {
+      display: block;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6, #d946ef, #06b6d4);
+      background-size: 300% 100%;
+      border-radius: 30px;
+      transition: width 0.35s ease;
+      animation: holographic 2.2s infinite linear;
+    }
+
+    @keyframes holographic {
+      0% { background-position: 0% 0; }
+      100% { background-position: 300% 0; }
+    }
+
+    .progress-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      gap: 8px;
       z-index: 2;
       pointer-events: none;
-      gap: 8px;
-      padding: 0 10px;
     }
-    .progress-eta {
-      font-weight: 600;
-      opacity: 0.85;
-      font-size: 0.68rem;
-    }
-    
+
     .status {
-      margin-top: 0.8rem;
-      font-size: 0.75rem;
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      background: #EFF6FF;
-      padding: 0.4rem 0.8rem;
-      border-radius: 25px;
+      background: rgba(0, 240, 255, 0.08);
+      padding: 0.4rem 0.85rem;
+      border-radius: 20px;
       text-align: center;
-      color: #1f5e7e;
-      border-left: 3px solid #F3B33D;
+      color: #94a3b8;
+      border-left: 3px solid var(--neon-cyan);
       min-height: 28px;
     }
-    
+
+    /* Donation card special */
     .donation-card {
-      background: linear-gradient(125deg, #fffef7, #ffffff);
-      border: 1px solid #ffe1b3;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.08), rgba(15, 23, 42, 0.6));
+      border-color: rgba(251, 191, 36, 0.3);
     }
+
     .donation-card .card-header .icon {
-      background: linear-gradient(135deg, #fff5e6, #ffe8d4);
-      color: #E68A2E;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.1));
+      border-color: rgba(251, 191, 36, 0.4);
+      color: var(--neon-gold);
     }
+
     .pix-qr-container {
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: #fef9ef;
-      border-radius: 1.5rem;
+      background: rgba(2, 6, 23, 0.5);
+      border-radius: 1.3rem;
       padding: 1rem;
       margin: 0.5rem 0;
+      border: 1px solid rgba(251, 191, 36, 0.2);
     }
+
     #donationQrCode {
       margin: 0 auto;
       background: white;
-      padding: 0.5rem;
-      border-radius: 16px;
+      padding: 0.6rem;
+      border-radius: 14px;
     }
+
     .pix-key-area {
       display: flex;
       gap: 10px;
       align-items: center;
-      background: white;
+      background: rgba(15, 23, 42, 0.8);
       padding: 0.4rem 1rem;
       border-radius: 50px;
       margin-top: 0.8rem;
       flex-wrap: wrap;
       justify-content: center;
     }
+
     .pix-key-text {
       font-family: monospace;
       font-weight: 700;
-      background: #eef3fc;
+      background: rgba(0, 240, 255, 0.1);
       padding: 0.3rem 0.8rem;
       border-radius: 30px;
-      color: #1C6E8F;
+      color: var(--neon-cyan);
       font-size: 0.85rem;
     }
+
     .btn-outline-copy {
       background: transparent;
-      border: 1px solid #F3B33D;
+      border: 1px solid var(--neon-gold);
       padding: 0.3rem 0.8rem;
       border-radius: 30px;
       font-weight: 600;
-      color: #c2761a;
+      color: var(--neon-gold);
       cursor: pointer;
       font-size: 0.8rem;
+      transition: all 0.2s;
     }
-    
+
+    .btn-outline-copy:hover {
+      background: rgba(251, 191, 36, 0.15);
+    }
+
+    /* Footer */
     footer {
       text-align: center;
       margin-top: 3rem;
-      color: #5f7f97;
+      color: #64748b;
       font-size: 0.8rem;
-      border-top: 1px solid #d0e2ef;
+      border-top: 1px solid rgba(0, 240, 255, 0.12);
       padding-top: 1.8rem;
     }
+
     .footer-badge {
-      background: #e2ebf3;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.2);
       border-radius: 50px;
-      padding: 0.3rem 1rem;
+      padding: 0.35rem 1.1rem;
       display: inline-block;
       margin-bottom: 0.8rem;
+      color: var(--neon-cyan);
+      font-weight: 600;
     }
-    
+
+    /* Floating AI tip */
+    .ai-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(59, 130, 246, 0.2));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 50px;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 240, 255, 0.2);
+      z-index: 50;
+      cursor: default;
+      animation: floatIn 0.8s ease;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ai-float i {
+      color: var(--neon-cyan);
+      font-size: 1.1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .logo-area img { width: 95px; height: 95px; }
+      .logo-text h1 { font-size: 1.4rem; }
+    }
+
     @media (max-width: 768px) {
-      .card-header .icon { width: 55px; height: 55px; font-size: 1.8rem; }
-      .card-header h3 { font-size: 1.3rem; }
+      .top-bar {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.2rem 1rem;
+      }
+      .logo-area {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .logo-area img { width: 130px; height: 130px; }
+      .trust-badge { gap: 0.5rem; }
+      .trust-badge span { font-size: 0.72rem; padding: 0.3rem 0.7rem; }
+      .tool-grid { grid-template-columns: 1fr; }
+      .ai-float { display: none; }
     }
+
     @media (max-width: 480px) {
-      .card-header .icon { width: 48px; height: 48px; font-size: 1.5rem; }
+      .logo-area img { width: 110px; height: 110px; }
+      .logo-text h1 { font-size: 1.25rem; }
+      .card-header .icon { width: 48px; height: 48px; font-size: 1.35rem; }
       .card-header h3 { font-size: 1.2rem; }
     }
   </style>
@@ -402,45 +646,35 @@
 <body>
   <div class="top-bar">
     <div class="logo-area">
-      <img src="https://ecs-impressoes.github.io/convertepdf/conversor_de_arqui.logo.png" 
-           alt="ConvTools Logo" 
-           id="siteLogo" 
-           onerror="this.onerror=null; this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
-      <div class="logo-text" id="logoFallback" style="display: none;">
-        <h1><i class="fas fa-tools"></i> ECS</h1>
-        <span class="badge">Faça conversões de arquivos 100% grátis e seguro. Os dados não são armazenados.</span>
+      <img src="pibbaweb-logo.png" alt="Pibbaweb Tecnologia" id="siteLogo">
+      <div class="logo-text">
+        <h1>Pibbaweb Tecnologia</h1>
+        <span class="badge"><i class="fas fa-microchip"></i> Conversões 100% locais • IA-ready 2050</span>
       </div>
     </div>
     <div class="trust-badge">
-      <span><i class="fas fa-shield-alt"></i> Sem upload</span>
-      <span><i class="fas fa-bolt"></i> Conversão local</span>
+      <span><i class="fas fa-shield-halved"></i> Zero Upload</span>
+      <span><i class="fas fa-bolt"></i> Processamento Local</span>
       <span><i class="fas fa-infinity"></i> Ilimitado</span>
-      <span><i class="fas fa-shield-alt"></i> Fácil de usar</span>
-      <span><i class="fas fa-bolt"></i> Rápido</span>
-      <span><i class="fas fa-infinity"></i> Contribua com projeto, use em sua empresa</span>
+      <span><i class="fas fa-brain"></i> AI Local</span>
+      <span><i class="fas fa-lock"></i> Privacidade Total</span>
     </div>
   </div>
 
   <div class="container">
-    <div class="ad-container">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-6101697624775208"
-           data-ad-slot="7644820389"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    <div class="ai-banner">
+      <div class="pulse"></div>
+      <span>Sistema de conversão <strong>offline</strong> com arquitetura de 2050 • Arquivos processados apenas no seu dispositivo • Nenhuma nuvem envolvida</span>
     </div>
 
     <div class="tool-grid">
-
       <!-- UNIR PDF -->
       <div class="card">
         <div class="card-header">
           <div class="icon"><i class="fas fa-layer-group"></i></div>
           <h3>Unir PDF</h3>
         </div>
-        <div class="card-desc">Combine vários PDFs em um único arquivo.</div>
+        <div class="card-desc">Combine vários PDFs em um único arquivo com precisão de página.</div>
         <div class="file-zone"><i class="fas fa-cloud-upload-alt"></i><input type="file" id="mergeInput" multiple accept=".pdf" /></div>
         <button class="btn-primary" id="mergeBtn" onclick="mergePDF()"><i class="fas fa-object-group"></i> Unir arquivos</button>
         <div class="progress-container" id="mergeProgress">
@@ -456,7 +690,7 @@
           <div class="icon"><i class="fas fa-camera-retro"></i></div>
           <h3>PDF → JPG</h3>
         </div>
-        <div class="card-desc">Extraia cada página como imagem. +2 páginas = ZIP.</div>
+        <div class="card-desc">Extraia cada página como imagem de alta qualidade. +2 páginas = ZIP.</div>
         <div class="file-zone"><i class="fas fa-file-pdf"></i><input type="file" id="pdfToJpgInput" accept=".pdf" /></div>
         <button class="btn-primary" id="pdfToJpgBtn" onclick="pdfToJpg()"><i class="fas fa-image"></i> Gerar JPGs</button>
         <div class="progress-container" id="pdfToJpgProgress">
@@ -488,7 +722,7 @@
           <div class="icon"><i class="fas fa-file-word"></i></div>
           <h3>PDF → DOC</h3>
         </div>
-        <div class="card-desc">Extrai texto e salva como .doc simples.</div>
+        <div class="card-desc">Extrai texto e salva como .doc simples (layout básico).</div>
         <div class="file-zone"><i class="fas fa-file-pdf"></i><input type="file" id="pdfToDocInput" accept=".pdf" /></div>
         <button class="btn-primary" id="pdfToDocBtn" onclick="pdfToDoc()"><i class="fas fa-file-export"></i> Converter</button>
         <div class="progress-container" id="pdfToDocProgress">
@@ -504,7 +738,7 @@
           <div class="icon"><i class="fas fa-file-pdf"></i></div>
           <h3>DOC → PDF</h3>
         </div>
-        <div class="card-desc">Converte .docx (com formatação) ou .doc.</div>
+        <div class="card-desc">Converte .docx (com formatação) ou .doc para PDF.</div>
         <div class="file-zone"><i class="fas fa-file-word"></i><input type="file" id="docToPdfInput" accept=".docx,.doc" /></div>
         <button class="btn-primary" id="docToPdfBtn" onclick="docToPdf()"><i class="fas fa-file-pdf"></i> Converter</button>
         <div class="progress-container" id="docToPdfProgress">
@@ -520,7 +754,7 @@
           <div class="icon"><i class="fas fa-table"></i></div>
           <h3>Excel → PDF</h3>
         </div>
-        <div class="card-desc">Planilha para PDF com formatação.</div>
+        <div class="card-desc">Planilha para PDF com formatação preservada.</div>
         <div class="file-zone"><i class="fas fa-file-excel"></i><input type="file" id="excelToPdfInput" accept=".xlsx,.xls,.csv" /></div>
         <button class="btn-primary" id="excelToPdfBtn" onclick="excelToPdf()"><i class="fas fa-file-pdf"></i> Converter</button>
         <div class="progress-container" id="excelToPdfProgress">
@@ -536,7 +770,7 @@
           <div class="icon"><i class="fas fa-images"></i></div>
           <h3>JPG → PDF</h3>
         </div>
-        <div class="card-desc">Agrupe imagens em um PDF único.</div>
+        <div class="card-desc">Agrupe imagens em um PDF único de alta fidelidade.</div>
         <div class="file-zone"><i class="fas fa-image"></i><input type="file" id="jpgToPdfInput" multiple accept="image/*" /></div>
         <button class="btn-primary" id="jpgToPdfBtn" onclick="jpgToPdf()"><i class="fas fa-layer-group"></i> Criar PDF</button>
         <div class="progress-container" id="jpgToPdfProgress">
@@ -568,7 +802,7 @@
           <div class="icon"><i class="fas fa-hashtag"></i></div>
           <h3>Numerar PDF</h3>
         </div>
-        <div class="card-desc">Adicione números de página.</div>
+        <div class="card-desc">Adicione números de página com posicionamento preciso.</div>
         <div class="file-zone"><i class="fas fa-file-pdf"></i><input type="file" id="numberPdfInput" accept=".pdf" /></div>
         <div class="extra-control">
           <label><i class="fas fa-arrows-alt"></i> Posição:</label>
@@ -609,7 +843,7 @@
           <div class="icon"><i class="fas fa-language"></i></div>
           <h3>Traduzir PDF</h3>
         </div>
-        <div class="card-desc">Extrai texto e traduz via MyMemory.</div>
+        <div class="card-desc">Extrai texto e traduz via MyMemory (requer internet só para tradução).</div>
         <div class="file-zone"><i class="fas fa-file-pdf"></i><input type="file" id="translatePdfInput" accept=".pdf" /></div>
         <div class="extra-control">
           <label><i class="fas fa-globe"></i> Origem:</label>
@@ -620,7 +854,7 @@
             <option value="fr">Francês</option>
             <option value="de">Alemão</option>
           </select>
-          <i class="fas fa-arrow-right"></i>
+          <i class="fas fa-arrow-right" style="color:var(--neon-cyan)"></i>
           <label>Destino:</label>
           <select id="targetLang">
             <option value="pt">Português</option>
@@ -644,25 +878,30 @@
           <div class="icon"><i class="fas fa-heart"></i></div>
           <h3>Apoie o projeto ❤️</h3>
         </div>
-        <div class="card-desc">Ferramentas 100% gratuitas e sem servidor. Se gostou, qualquer valor ajuda!</div>
+        <div class="card-desc">Ferramentas 100% gratuitas e sem servidor. Se gostou, qualquer valor ajuda a manter o projeto vivo!</div>
         <div class="pix-qr-container">
           <div id="donationQrCode" style="display: flex; justify-content: center;"></div>
           <div class="pix-key-area">
             <span class="pix-key-text" id="pixKeyDisplay">13988089754</span>
             <button class="btn-outline-copy" id="copyPixBtn"><i class="far fa-copy"></i> Copiar</button>
           </div>
-          <div class="status" style="background: #fff3e0; margin-top: 10px;">
+          <div class="status" style="background: rgba(251,191,36,0.1); margin-top: 10px; border-left-color: var(--neon-gold);">
             <i class="fas fa-lock"></i> Chave Pix: 13988089754
           </div>
         </div>
       </div>
-
     </div>
 
     <footer>
       <span class="footer-badge"><i class="fas fa-microchip"></i> 100% local · seus arquivos nunca deixam seu dispositivo</span>
-      <p style="margin-top:0.8rem;">Conversões com pdf-lib, pdf.js, SheetJS, Mammoth, MyMemory API. Nenhum dado armazenado.</p>
+      <p style="margin-top:0.9rem; color:#64748b;">Conversões com pdf-lib • pdf.js • SheetJS • Mammoth • MyMemory. Arquitetura de 2050. Nenhum dado armazenado.</p>
+      <p style="margin-top:0.5rem; font-size:0.75rem;">Pibbaweb Tecnologia • Sua Melhor Escolha</p>
     </footer>
+  </div>
+
+  <div class="ai-float">
+    <i class="fas fa-robot"></i>
+    <span>Processamento local • Zero nuvem</span>
   </div>
 
   <script>
@@ -684,12 +923,7 @@
       const bar = document.getElementById(id + 'Bar');
       const text = document.getElementById(id + 'ProgressText');
       const btn = document.getElementById(id + 'Btn');
-      
-      progressState[id] = {
-        startTime: performance.now(),
-        lastPercent: 0
-      };
-      
+      progressState[id] = { startTime: performance.now(), lastPercent: 0 };
       if (container) container.classList.add('active');
       if (bar) bar.style.width = '0%';
       if (text) text.innerHTML = `0% <span class="progress-eta"></span>`;
@@ -701,16 +935,13 @@
       const text = document.getElementById(id + 'ProgressText');
       const status = document.getElementById(id + 'Status');
       const state = progressState[id];
-      
       const p = Math.min(100, Math.max(0, Math.round(percent)));
-      
       if (bar) bar.style.width = p + '%';
-      
-      // Cálculo de ETA
+
       let etaText = '';
       if (state && p > 3 && p < 99) {
-        const elapsed = (performance.now() - state.startTime) / 1000; // segundos
-        const rate = p / elapsed; // % por segundo
+        const elapsed = (performance.now() - state.startTime) / 1000;
+        const rate = p / elapsed;
         if (rate > 0) {
           const remaining = (100 - p) / rate;
           etaText = formatTime(remaining);
@@ -718,11 +949,10 @@
       } else if (p >= 99) {
         etaText = 'finalizando...';
       }
-      
+
       if (text) {
-        text.innerHTML = `${p}% <span class="progress-eta">${etaText}</span>`;
+        text.innerHTML = `${p}% <span style="opacity:0.8;font-size:0.65rem">${etaText}</span>`;
       }
-      
       if (message && status) status.innerText = message;
       if (state) state.lastPercent = p;
     }
@@ -731,7 +961,6 @@
       const container = document.getElementById(id + 'Progress');
       const btn = document.getElementById(id + 'Btn');
       const status = document.getElementById(id + 'Status');
-      
       setTimeout(() => {
         if (container) container.classList.remove('active');
         if (btn) btn.disabled = false;
@@ -744,7 +973,6 @@
       const status = document.getElementById(id + 'Status');
       const btn = document.getElementById(id + 'Btn');
       const container = document.getElementById(id + 'Progress');
-      
       if (status) status.innerText = message;
       if (btn) btn.disabled = false;
       if (container) container.classList.remove('active');
@@ -760,13 +988,11 @@
           text: PIX_KEY,
           width: 130,
           height: 130,
-          colorDark: "#1C6E8F",
+          colorDark: "#0f172a",
           colorLight: "#ffffff"
         });
       }
-
       document.getElementById("pixKeyDisplay").innerText = PIX_KEY;
-
       const copyBtn = document.getElementById("copyPixBtn");
       if (copyBtn) {
         copyBtn.addEventListener("click", () => {
@@ -778,37 +1004,30 @@
       }
     });
 
-    // ========== FUNÇÕES COM PROGRESSO + ETA ==========
-
+    // ========== FUNÇÕES (mantidas e otimizadas) ==========
     async function mergePDF() {
       const input = document.getElementById('mergeInput');
       if (!input.files.length || input.files.length < 2) {
         setError('merge', '❌ Selecione pelo menos 2 PDFs.');
         return;
       }
-
       showProgress('merge');
-      updateProgress('merge', 5, '⏳ Preparando...');
-
+      updateProgress('merge', 5, '⏳ Preparando união inteligente...');
       try {
         const { PDFDocument } = PDFLib;
         const mergedPdf = await PDFDocument.create();
         const total = input.files.length;
-
         for (let i = 0; i < total; i++) {
           const file = input.files[i];
           updateProgress('merge', 10 + (i / total) * 70, `⏳ Processando arquivo ${i + 1} de ${total}...`);
-          
           const arrayBuf = await file.arrayBuffer();
           const pdf = await PDFDocument.load(arrayBuf);
           const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
           pages.forEach(page => mergedPdf.addPage(page));
         }
-
         updateProgress('merge', 90, '⏳ Gerando arquivo final...');
         const pdfBytes = await mergedPdf.save();
         saveAs(new Blob([pdfBytes], { type: 'application/pdf' }), 'documento_unido.pdf');
-        
         updateProgress('merge', 100);
         hideProgress('merge', '✅ PDF unido com sucesso!');
       } catch (e) {
@@ -823,10 +1042,8 @@
         setError('pdfToJpg', '❌ Selecione um PDF.');
         return;
       }
-
       showProgress('pdfToJpg');
       updateProgress('pdfToJpg', 5, '⏳ Carregando PDF...');
-
       try {
         const file = input.files[0];
         const arrayBuf = await file.arrayBuffer();
@@ -835,10 +1052,8 @@
         const numPages = pdf.numPages;
         const zip = new JSZip();
         const images = [];
-
         for (let i = 1; i <= numPages; i++) {
           updateProgress('pdfToJpg', 10 + (i / numPages) * 75, `⏳ Renderizando página ${i} de ${numPages}...`);
-          
           const page = await pdf.getPage(i);
           const viewport = page.getViewport({ scale: 1.5 });
           const canvas = document.createElement('canvas');
@@ -846,16 +1061,13 @@
           canvas.height = viewport.height;
           await page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise;
           const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
-          
           if (numPages > 2) {
             zip.file(`pagina_${i}.jpg`, blob);
           } else {
             images.push(blob);
           }
         }
-
         updateProgress('pdfToJpg', 90, '⏳ Preparando download...');
-
         if (numPages > 2) {
           const zipBlob = await zip.generateAsync({ type: 'blob' });
           saveAs(zipBlob, `paginas_${numPages}.zip`);
@@ -880,31 +1092,25 @@
         setError('extract', '❌ Selecione um PDF.');
         return;
       }
-
       showProgress('extract');
       updateProgress('extract', 5, '⏳ Carregando PDF...');
-
       try {
         const arrayBuf = await input.files[0].arrayBuffer();
         const { PDFDocument } = PDFLib;
         const srcDoc = await PDFDocument.load(arrayBuf);
         const total = srcDoc.getPageCount();
         const zip = new JSZip();
-
         for (let i = 0; i < total; i++) {
           updateProgress('extract', 10 + (i / total) * 75, `⏳ Extraindo página ${i + 1} de ${total}...`);
-          
           const newDoc = await PDFDocument.create();
           const [copiedPage] = await newDoc.copyPages(srcDoc, [i]);
           newDoc.addPage(copiedPage);
           const pdfBytes = await newDoc.save();
           zip.file(`pagina_${i + 1}.pdf`, pdfBytes, { binary: true });
         }
-
         updateProgress('extract', 90, '⏳ Gerando ZIP...');
         const zipBlob = await zip.generateAsync({ type: 'blob' });
         saveAs(zipBlob, `paginas_${total}.zip`);
-        
         updateProgress('extract', 100);
         hideProgress('extract', `✅ ${total} páginas extraídas em ZIP.`);
       } catch (e) {
@@ -919,27 +1125,21 @@
         setError('pdfToDoc', '❌ Selecione um PDF.');
         return;
       }
-
       showProgress('pdfToDoc');
       updateProgress('pdfToDoc', 5, '⏳ Carregando PDF...');
-
       try {
         const arrayBuf = await input.files[0].arrayBuffer();
         const loadingTask = pdfjsLib.getDocument({ data: arrayBuf });
         const pdf = await loadingTask.promise;
         let fullText = '';
-
         for (let i = 1; i <= pdf.numPages; i++) {
           updateProgress('pdfToDoc', 10 + (i / pdf.numPages) * 80, `⏳ Extraindo página ${i} de ${pdf.numPages}...`);
-          
           const page = await pdf.getPage(i);
           const content = await page.getTextContent();
           fullText += content.items.map(item => item.str).join(' ') + '\n\n';
         }
-
         updateProgress('pdfToDoc', 95, '⏳ Salvando arquivo...');
         saveAs(new Blob([fullText], { type: 'application/msword' }), 'extraido.doc');
-        
         updateProgress('pdfToDoc', 100);
         hideProgress('pdfToDoc', '✅ Texto salvo como .doc.');
       } catch (e) {
@@ -954,19 +1154,15 @@
         setError('docToPdf', '❌ Selecione .docx ou .doc.');
         return;
       }
-
       const file = input.files[0];
       const isDocx = file.name.toLowerCase().endsWith('.docx');
-      
       showProgress('docToPdf');
       updateProgress('docToPdf', 10, '⏳ Convertendo...');
-
       try {
         if (isDocx) {
           updateProgress('docToPdf', 30, '⏳ Processando DOCX...');
           const arrayBuf = await file.arrayBuffer();
           const { value: htmlContent } = await mammoth.convertToHtml({ arrayBuffer: arrayBuf });
-          
           const container = document.createElement('div');
           container.style.position = 'absolute';
           container.style.left = '-9999px';
@@ -975,17 +1171,14 @@
           container.style.padding = '20px';
           container.innerHTML = htmlContent;
           document.body.appendChild(container);
-          
           await new Promise(r => setTimeout(r, 200));
           updateProgress('docToPdf', 60, '⏳ Renderizando...');
-          
           const canvas = await html2canvas(container, { scale: 2 });
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF('p', 'pt', 'a4');
           const imgWidth = pdf.internal.pageSize.getWidth() - 40;
           const imgHeight = (canvas.height * imgWidth) / canvas.width;
           pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 20, 20, imgWidth, imgHeight);
-          
           updateProgress('docToPdf', 90, '⏳ Salvando PDF...');
           pdf.save('convertido.pdf');
           document.body.removeChild(container);
@@ -997,7 +1190,6 @@
           pdf.text(text.substring(0, 8000), 10, 10);
           pdf.save('convertido.pdf');
         }
-        
         updateProgress('docToPdf', 100);
         hideProgress('docToPdf', '✅ PDF gerado.');
       } catch (e) {
@@ -1012,20 +1204,16 @@
         setError('excelToPdf', '❌ Selecione uma planilha.');
         return;
       }
-
       showProgress('excelToPdf');
       updateProgress('excelToPdf', 20, '⏳ Lendo planilha...');
-
       try {
         const data = await input.files[0].arrayBuffer();
         const workbook = XLSX.read(data);
         const sheet = workbook.Sheets[workbook.SheetNames[0]];
         const html = XLSX.utils.sheet_to_html(sheet);
-        
         updateProgress('excelToPdf', 60, '⏳ Gerando PDF...');
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
-        
         await new Promise((resolve) => {
           doc.html(html, {
             callback: (pdf) => {
@@ -1035,7 +1223,6 @@
             margin: [10, 10, 10, 10]
           });
         });
-        
         updateProgress('excelToPdf', 100);
         hideProgress('excelToPdf', '✅ PDF criado.');
       } catch (e) {
@@ -1050,31 +1237,23 @@
         setError('jpgToPdf', '❌ Selecione imagens.');
         return;
       }
-
       showProgress('jpgToPdf');
       updateProgress('jpgToPdf', 5, '⏳ Preparando...');
-
       try {
         const { PDFDocument } = PDFLib;
         const pdfDoc = await PDFDocument.create();
         const total = input.files.length;
-
         for (let i = 0; i < total; i++) {
           updateProgress('jpgToPdf', 10 + (i / total) * 75, `⏳ Processando imagem ${i + 1} de ${total}...`);
-          
           const file = input.files[i];
           const imgBytes = await file.arrayBuffer();
-          let image = file.type === 'image/png' 
-            ? await pdfDoc.embedPng(imgBytes) 
-            : await pdfDoc.embedJpg(imgBytes);
+          let image = file.type === 'image/png' ? await pdfDoc.embedPng(imgBytes) : await pdfDoc.embedJpg(imgBytes);
           const page = pdfDoc.addPage([image.width, image.height]);
           page.drawImage(image, { x: 0, y: 0, width: image.width, height: image.height });
         }
-
         updateProgress('jpgToPdf', 90, '⏳ Gerando PDF...');
         const pdfBytes = await pdfDoc.save();
         saveAs(new Blob([pdfBytes]), 'imagens.pdf');
-        
         updateProgress('jpgToPdf', 100);
         hideProgress('jpgToPdf', '✅ PDF gerado.');
       } catch (e) {
@@ -1089,15 +1268,12 @@
         setError('htmlToPdf', '❌ Selecione HTML.');
         return;
       }
-
       showProgress('htmlToPdf');
       updateProgress('htmlToPdf', 30, '⏳ Convertendo...');
-
       try {
         const text = await input.files[0].text();
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
-        
         await new Promise((resolve) => {
           doc.html(text, {
             callback: (pdf) => {
@@ -1107,7 +1283,6 @@
             margin: [10, 10, 10, 10]
           });
         });
-        
         updateProgress('htmlToPdf', 100);
         hideProgress('htmlToPdf', '✅ Convertido.');
       } catch (e) {
@@ -1119,15 +1294,12 @@
     async function numberPdf() {
       const input = document.getElementById('numberPdfInput');
       let position = document.querySelector('input[name="numberPos"]:checked')?.value || 'top-right';
-      
       if (!input.files.length) {
         setError('numberPdf', '❌ Selecione um PDF.');
         return;
       }
-
       showProgress('numberPdf');
       updateProgress('numberPdf', 10, '⏳ Carregando PDF...');
-
       try {
         const arrayBuf = await input.files[0].arrayBuffer();
         const { PDFDocument, rgb, StandardFonts } = PDFLib;
@@ -1135,14 +1307,11 @@
         const pages = pdfDoc.getPages();
         const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
         const total = pages.length;
-
         for (let i = 0; i < total; i++) {
           updateProgress('numberPdf', 15 + (i / total) * 70, `⏳ Numerando página ${i + 1} de ${total}...`);
-          
           const page = pages[i];
           const { width, height } = page.getSize();
           let x, y, margin = 35;
-          
           if (position === 'top-right') {
             x = width - margin;
             y = height - margin;
@@ -1153,14 +1322,11 @@
             x = width - margin;
             y = margin;
           }
-          
           page.drawText(String(i + 1), { x, y, size: 12, font, color: rgb(0, 0, 0) });
         }
-
         updateProgress('numberPdf', 90, '⏳ Salvando...');
         const pdfBytes = await pdfDoc.save();
         saveAs(new Blob([pdfBytes]), 'numerado.pdf');
-        
         updateProgress('numberPdf', 100);
         hideProgress('numberPdf', '✅ Números adicionados.');
       } catch (e) {
@@ -1172,7 +1338,6 @@
     async function organizePdf() {
       const input = document.getElementById('organizeInput');
       const orderStr = document.getElementById('organizeOrder').value.trim();
-      
       if (!input.files.length) {
         setError('organize', '❌ Selecione um PDF.');
         return;
@@ -1181,33 +1346,26 @@
         setError('organize', '❌ Informe a ordem.');
         return;
       }
-
       showProgress('organize');
       updateProgress('organize', 20, '⏳ Reorganizando...');
-
       try {
         const arrayBuf = await input.files[0].arrayBuffer();
         const { PDFDocument } = PDFLib;
         const originalPdf = await PDFDocument.load(arrayBuf);
         const newPdf = await PDFDocument.create();
-        
         const indices = orderStr.split(',')
           .map(s => Number(s.trim()) - 1)
           .filter(i => i >= 0 && i < originalPdf.getPageCount());
-          
         if (!indices.length) {
           setError('organize', '⚠️ Índices inválidos.');
           return;
         }
-
         updateProgress('organize', 50, '⏳ Copiando páginas...');
         const pages = await newPdf.copyPages(originalPdf, indices);
         pages.forEach(p => newPdf.addPage(p));
-        
         updateProgress('organize', 85, '⏳ Salvando...');
         const pdfBytes = await newPdf.save();
         saveAs(new Blob([pdfBytes]), 'reorganizado.pdf');
-        
         updateProgress('organize', 100);
         hideProgress('organize', '✅ PDF reordenado.');
       } catch (e) {
@@ -1220,39 +1378,32 @@
       const input = document.getElementById('translatePdfInput');
       const sourceLang = document.getElementById('sourceLang').value;
       const targetLang = document.getElementById('targetLang').value;
-      
       if (!input.files.length) {
         setError('translate', '❌ Selecione um PDF.');
         return;
       }
-
       showProgress('translate');
       updateProgress('translate', 5, '⏳ Extraindo texto...');
-
       try {
         const arrayBuf = await input.files[0].arrayBuffer();
         const loadingTask = pdfjsLib.getDocument({ data: arrayBuf });
         const pdf = await loadingTask.promise;
         let fullText = '';
-
         for (let i = 1; i <= pdf.numPages; i++) {
           updateProgress('translate', 5 + (i / pdf.numPages) * 25, `⏳ Lendo página ${i} de ${pdf.numPages}...`);
           const page = await pdf.getPage(i);
           const content = await page.getTextContent();
           fullText += content.items.map(item => item.str).join(' ') + '\n';
         }
-
         const CHUNK_SIZE = 4500;
         const chunks = [];
         for (let i = 0; i < fullText.length; i += CHUNK_SIZE) {
           const chunk = fullText.substring(i, i + CHUNK_SIZE);
           if (chunk.trim()) chunks.push(chunk);
         }
-
         let translated = [];
         for (let i = 0; i < chunks.length; i++) {
           updateProgress('translate', 30 + (i / chunks.length) * 55, `⏳ Traduzindo parte ${i + 1} de ${chunks.length}...`);
-          
           const res = await fetch(
             `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunks[i])}&langpair=${sourceLang}|${targetLang}`
           );
@@ -1260,13 +1411,11 @@
           translated.push(json.responseData?.translatedText || chunks[i]);
           await new Promise(r => setTimeout(r, 250));
         }
-
         updateProgress('translate', 90, '⏳ Gerando PDF traduzido...');
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
         doc.text(translated.join(' '), 10, 10, { maxWidth: 180 });
         doc.save('traduzido.pdf');
-        
         updateProgress('translate', 100);
         hideProgress('translate', '✅ Traduzido.');
       } catch (e) {
